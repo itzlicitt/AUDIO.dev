@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUDIO.dev</title>
+
+  <style>
+    .spotify-section {
+      margin-top: 28px;
+    }
+
+    .spotify-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .spotify-heading h2 {
+      margin-bottom: 4px;
+    }
+
+    .spotify-status {
+      opacity: 0.75;
+      font-size: 0.9rem;
+      margin: 12px 0;
+    }
+
+    .spotify-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .spotify-subheading {
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+
+    .spotify-list .track-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .spotify-list .track-card-info {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .spotify-list button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .spotify-attribution {
+      opacity: 0.65;
+      font-size: 0.8rem;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <header>
+      <div class="brand"><span>♫</span> AUDIO<span class="dot">.dev</span></div>
+      <div class="version">POTATO EDITION</div>
+    </header>
+
+    <section class="player">
+      <div class="artwork">♫</div>
+
+      <div class="track-info">
+        <div class="eyebrow">NOW PLAYING</div>
+        <h1 id="track-title">Nothing playing</h1>
+        <p id="track-status">Your local music player</p>
+      </div>
+
+      <div class="controls">
+        <button id="previous-button" class="secondary" title="Previous">|◀</button>
+        <button id="stop-button" class="secondary" title="Stop">■</button>
+        <button id="play-button" class="play" title="Play">▶</button>
+        <button id="next-button" class="secondary" title="Next">▶|</button>
+      </div>
+
+      <div class="volume">
+        <span>VOL</span>
+        <input id="volume" type="range" min="0" max="100" value="80" />
+      </div>
+    </section>
+
+    <section class="library spotify-section">
+      <div class="spotify-heading">
+        <div>
+          <h2>Spotify</h2>
+          <p>Bring your playlists into AUDIO.dev.</p>
+        </div>
+        <button id="spotify-connect">Connect Spotify</button>
+      </div>
+
+      <p id="spotify-status" class="spotify-status">
+        Connect your Spotify account to browse your playlists.
+      </p>
+
+      <div id="spotify-playlists" class="spotify-list"></div>
+
+      <h3 class="spotify-subheading">Playlist tracks</h3>
+      <div id="spotify-tracks" class="spotify-list"></div>
+
+      <p class="spotify-attribution">
+        Playlist and track metadata belong to Spotify. Playback uses your own local audio files.
+      </p>
+    </section>
+
+    <section class="library">
+      <div class="library-heading">
+        <div>
+          <h2>Your music</h2>
+          <p>Local files. Nothing else.</p>
+        </div>
+        <button id="import-button">＋ Import music</button>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">♫</div>
+        <h3>Your library is empty</h3>
+        <p>Pick some songs from your computer to get started.</p>
+        <button id="empty-import-button">Choose songs</button>
+      </div>
+
+      <div id="library-list"></div>
+    </section>
+
+    <footer>
+      <span>AUDIO.dev</span>
+      <span>Small player. Big music.</span>
+    </footer>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
